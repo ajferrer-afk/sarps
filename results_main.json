@@ -1,0 +1,1304 @@
+{
+  "tag": "main",
+  "csv": "data/student-por.csv",
+  "features": [
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences",
+    "G1",
+    "G2"
+  ],
+  "n_records": 649,
+  "n_train": 519,
+  "n_test": 130,
+  "n_at_risk": 100,
+  "n_at_risk_train": 80,
+  "n_at_risk_test": 20,
+  "seed": 42,
+  "duplicates": 0,
+  "missing": 0,
+  "search": {
+    "fs_only": {
+      "best_params": {
+        "fs__k": 12
+      },
+      "best_cv_f1": 0.7471629445822995,
+      "n_candidates": 7
+    },
+    "tune_only": {
+      "best_params": {
+        "rf__n_estimators": 100,
+        "rf__min_samples_split": 8,
+        "rf__min_samples_leaf": 5,
+        "rf__max_features": 0.5,
+        "rf__max_depth": 5,
+        "rf__class_weight": "balanced_subsample"
+      },
+      "best_cv_f1": 0.8091841057358298,
+      "n_candidates": 60
+    },
+    "optimized": {
+      "best_params": {
+        "rf__n_estimators": 500,
+        "rf__min_samples_split": 10,
+        "rf__min_samples_leaf": 3,
+        "rf__max_features": 0.7,
+        "rf__max_depth": null,
+        "rf__class_weight": "balanced_subsample",
+        "fs__k": 5
+      },
+      "best_cv_f1": 0.8099758524099295,
+      "n_candidates": 100
+    }
+  },
+  "fs_scan": [
+    {
+      "k": 5,
+      "mean_f1": 0.7373261783490985,
+      "std_f1": 0.12160902824030426
+    },
+    {
+      "k": 8,
+      "mean_f1": 0.704452551629971,
+      "std_f1": 0.1364301804221245
+    },
+    {
+      "k": 10,
+      "mean_f1": 0.7315039798910767,
+      "std_f1": 0.1172856566167098
+    },
+    {
+      "k": 12,
+      "mean_f1": 0.7471629445822995,
+      "std_f1": 0.11017943983623218
+    },
+    {
+      "k": 15,
+      "mean_f1": 0.7268430123825007,
+      "std_f1": 0.1161107966939039
+    },
+    {
+      "k": 20,
+      "mean_f1": 0.7406844499586435,
+      "std_f1": 0.12541822895528346
+    },
+    {
+      "k": null,
+      "mean_f1": 0.7285941644562334,
+      "std_f1": 0.09934774511694622
+    }
+  ],
+  "test": {
+    "baseline": {
+      "accuracy": 0.9153846153846154,
+      "precision": 0.7647058823529411,
+      "recall": 0.65,
+      "f1": 0.7027027027027027,
+      "roc_auc": 0.9559090909090908,
+      "confusion_matrix": [
+        [
+          106,
+          4
+        ],
+        [
+          7,
+          13
+        ]
+      ],
+      "ci95": {
+        "accuracy": [
+          0.8615384615384616,
+          0.9615384615384616
+        ],
+        "precision": [
+          0.5384615384615384,
+          0.9411764705882353
+        ],
+        "recall": [
+          0.42105263157894735,
+          0.8636363636363636
+        ],
+        "f1": [
+          0.5,
+          0.8484848484848485
+        ]
+      },
+      "n_features_used": 45,
+      "selected_features": [
+        "school_MS",
+        "sex_M",
+        "address_U",
+        "famsize_LE3",
+        "Pstatus_T",
+        "schoolsup_yes",
+        "famsup_yes",
+        "paid_yes",
+        "activities_yes",
+        "nursery_yes",
+        "higher_yes",
+        "internet_yes",
+        "romantic_yes",
+        "Mjob_at_home",
+        "Mjob_health",
+        "Mjob_other",
+        "Mjob_services",
+        "Mjob_teacher",
+        "Fjob_at_home",
+        "Fjob_health",
+        "Fjob_other",
+        "Fjob_services",
+        "Fjob_teacher",
+        "reason_course",
+        "reason_home",
+        "reason_other",
+        "reason_reputation",
+        "guardian_father",
+        "guardian_mother",
+        "guardian_other",
+        "age",
+        "Medu",
+        "Fedu",
+        "traveltime",
+        "studytime",
+        "failures",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences",
+        "G1",
+        "G2"
+      ],
+      "rf_params": {
+        "bootstrap": true,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      }
+    },
+    "fs_only": {
+      "accuracy": 0.9076923076923077,
+      "precision": 0.7222222222222222,
+      "recall": 0.65,
+      "f1": 0.6842105263157895,
+      "roc_auc": 0.9545454545454545,
+      "confusion_matrix": [
+        [
+          105,
+          5
+        ],
+        [
+          7,
+          13
+        ]
+      ],
+      "ci95": {
+        "accuracy": [
+          0.8538461538461538,
+          0.9538461538461539
+        ],
+        "precision": [
+          0.5,
+          0.9230769230769231
+        ],
+        "recall": [
+          0.42105263157894735,
+          0.8636363636363636
+        ],
+        "f1": [
+          0.4827586206896552,
+          0.8333333333333334
+        ]
+      },
+      "n_features_used": 12,
+      "selected_features": [
+        "school_MS",
+        "higher_yes",
+        "age",
+        "Medu",
+        "failures",
+        "famrel",
+        "goout",
+        "Walc",
+        "health",
+        "absences",
+        "G1",
+        "G2"
+      ],
+      "rf_params": {
+        "bootstrap": true,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "n_estimators": 100
+      }
+    },
+    "tune_only": {
+      "accuracy": 0.8692307692307693,
+      "precision": 0.5483870967741935,
+      "recall": 0.85,
+      "f1": 0.6666666666666666,
+      "roc_auc": 0.9522727272727273,
+      "confusion_matrix": [
+        [
+          96,
+          14
+        ],
+        [
+          3,
+          17
+        ]
+      ],
+      "ci95": {
+        "accuracy": [
+          0.8076923076923077,
+          0.9230769230769231
+        ],
+        "precision": [
+          0.37032163742690055,
+          0.7241379310344828
+        ],
+        "recall": [
+          0.6666666666666666,
+          1.0
+        ],
+        "f1": [
+          0.5,
+          0.8
+        ]
+      },
+      "n_features_used": 45,
+      "selected_features": [
+        "school_MS",
+        "sex_M",
+        "address_U",
+        "famsize_LE3",
+        "Pstatus_T",
+        "schoolsup_yes",
+        "famsup_yes",
+        "paid_yes",
+        "activities_yes",
+        "nursery_yes",
+        "higher_yes",
+        "internet_yes",
+        "romantic_yes",
+        "Mjob_at_home",
+        "Mjob_health",
+        "Mjob_other",
+        "Mjob_services",
+        "Mjob_teacher",
+        "Fjob_at_home",
+        "Fjob_health",
+        "Fjob_other",
+        "Fjob_services",
+        "Fjob_teacher",
+        "reason_course",
+        "reason_home",
+        "reason_other",
+        "reason_reputation",
+        "guardian_father",
+        "guardian_mother",
+        "guardian_other",
+        "age",
+        "Medu",
+        "Fedu",
+        "traveltime",
+        "studytime",
+        "failures",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences",
+        "G1",
+        "G2"
+      ],
+      "rf_params": {
+        "bootstrap": true,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_depth": 5,
+        "max_features": 0.5,
+        "min_samples_leaf": 5,
+        "min_samples_split": 8,
+        "n_estimators": 100
+      }
+    },
+    "optimized": {
+      "accuracy": 0.8923076923076924,
+      "precision": 0.6,
+      "recall": 0.9,
+      "f1": 0.72,
+      "roc_auc": 0.9347727272727273,
+      "confusion_matrix": [
+        [
+          98,
+          12
+        ],
+        [
+          2,
+          18
+        ]
+      ],
+      "ci95": {
+        "accuracy": [
+          0.8384615384615385,
+          0.9384615384615385
+        ],
+        "precision": [
+          0.41379310344827586,
+          0.7692307692307693
+        ],
+        "recall": [
+          0.75,
+          1.0
+        ],
+        "f1": [
+          0.5531117021276596,
+          0.840014492753623
+        ]
+      },
+      "n_features_used": 5,
+      "selected_features": [
+        "school_MS",
+        "failures",
+        "absences",
+        "G1",
+        "G2"
+      ],
+      "rf_params": {
+        "bootstrap": true,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": 0.7,
+        "min_samples_leaf": 3,
+        "min_samples_split": 10,
+        "n_estimators": 500
+      }
+    }
+  },
+  "threshold_oof": {
+    "baseline": [
+      {
+        "threshold": 0.2,
+        "precision": 0.5769230769230769,
+        "recall": 0.9375,
+        "f1": 0.7142857142857143
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.6347826086956522,
+        "recall": 0.9125,
+        "f1": 0.7487179487179487
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.7157894736842105,
+        "recall": 0.85,
+        "f1": 0.7771428571428571
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.7682926829268293,
+        "recall": 0.7875,
+        "f1": 0.7777777777777778
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.7922077922077922,
+        "recall": 0.7625,
+        "f1": 0.7770700636942676
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.8055555555555556,
+        "recall": 0.725,
+        "f1": 0.7631578947368421
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.8153846153846154,
+        "recall": 0.6625,
+        "f1": 0.7310344827586207
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.8596491228070176,
+        "recall": 0.6125,
+        "f1": 0.7153284671532847
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.8867924528301887,
+        "recall": 0.5875,
+        "f1": 0.706766917293233
+      }
+    ],
+    "optimized": [
+      {
+        "threshold": 0.2,
+        "precision": 0.5434782608695652,
+        "recall": 0.9375,
+        "f1": 0.6880733944954128
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.5725190839694656,
+        "recall": 0.9375,
+        "f1": 0.7109004739336493
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.6,
+        "recall": 0.9375,
+        "f1": 0.7317073170731707
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.6198347107438017,
+        "recall": 0.9375,
+        "f1": 0.746268656716418
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.6434782608695652,
+        "recall": 0.925,
+        "f1": 0.7589743589743589
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.7019230769230769,
+        "recall": 0.9125,
+        "f1": 0.7934782608695652
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.73,
+        "recall": 0.9125,
+        "f1": 0.8111111111111111
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.7291666666666666,
+        "recall": 0.875,
+        "f1": 0.7954545454545454
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.7311827956989247,
+        "recall": 0.85,
+        "f1": 0.7861271676300579
+      }
+    ]
+  },
+  "nested_cv": {
+    "baseline": {
+      "folds": [
+        {
+          "accuracy": 0.9134615384615384,
+          "precision": 0.8181818181818182,
+          "recall": 0.5625,
+          "f1": 0.6666666666666666,
+          "roc_auc": 0.9616477272727273
+        },
+        {
+          "accuracy": 0.9038461538461539,
+          "precision": 0.8,
+          "recall": 0.5,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.9570312500000001
+        },
+        {
+          "accuracy": 0.9038461538461539,
+          "precision": 0.7142857142857143,
+          "recall": 0.625,
+          "f1": 0.6666666666666666,
+          "roc_auc": 0.9534801136363636
+        },
+        {
+          "accuracy": 0.9519230769230769,
+          "precision": 0.9230769230769231,
+          "recall": 0.75,
+          "f1": 0.8275862068965517,
+          "roc_auc": 0.9712357954545454
+        },
+        {
+          "accuracy": 0.9611650485436893,
+          "precision": 0.9285714285714286,
+          "recall": 0.8125,
+          "f1": 0.8666666666666667,
+          "roc_auc": 0.9974856321839081
+        },
+        {
+          "accuracy": 0.8942307692307693,
+          "precision": 0.7272727272727273,
+          "recall": 0.5,
+          "f1": 0.5925925925925926,
+          "roc_auc": 0.9279119318181818
+        },
+        {
+          "accuracy": 0.9615384615384616,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "roc_auc": 0.9921875000000001
+        },
+        {
+          "accuracy": 0.9230769230769231,
+          "precision": 0.7857142857142857,
+          "recall": 0.6875,
+          "f1": 0.7333333333333333,
+          "roc_auc": 0.9719460227272727
+        },
+        {
+          "accuracy": 0.9134615384615384,
+          "precision": 0.8181818181818182,
+          "recall": 0.5625,
+          "f1": 0.6666666666666666,
+          "roc_auc": 0.9783380681818182
+        },
+        {
+          "accuracy": 0.9320388349514563,
+          "precision": 0.9090909090909091,
+          "recall": 0.625,
+          "f1": 0.7407407407407407,
+          "roc_auc": 0.9806034482758621
+        }
+      ],
+      "mean": {
+        "accuracy": 0.9258588498879761,
+        "precision": 0.8424375624375624,
+        "recall": 0.6375,
+        "f1": 0.7233447012757358,
+        "roc_auc": 0.9691867489550681
+      },
+      "std": {
+        "accuracy": 0.024769329904982124,
+        "precision": 0.09373208525730571,
+        "recall": 0.10944937947136414,
+        "f1": 0.0989391011473744,
+        "roc_auc": 0.020305070840119403
+      }
+    },
+    "fs_only": {
+      "folds": [
+        {
+          "accuracy": 0.9230769230769231,
+          "precision": 0.7857142857142857,
+          "recall": 0.6875,
+          "f1": 0.7333333333333333,
+          "roc_auc": 0.9730113636363638
+        },
+        {
+          "accuracy": 0.9038461538461539,
+          "precision": 0.8,
+          "recall": 0.5,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.9623579545454546
+        },
+        {
+          "accuracy": 0.8942307692307693,
+          "precision": 0.6666666666666666,
+          "recall": 0.625,
+          "f1": 0.6451612903225806,
+          "roc_auc": 0.9538352272727273
+        },
+        {
+          "accuracy": 0.9519230769230769,
+          "precision": 0.8666666666666667,
+          "recall": 0.8125,
+          "f1": 0.8387096774193549,
+          "roc_auc": 0.9744318181818181
+        },
+        {
+          "accuracy": 0.9805825242718447,
+          "precision": 0.9375,
+          "recall": 0.9375,
+          "f1": 0.9375,
+          "roc_auc": 0.9964080459770115
+        },
+        {
+          "accuracy": 0.8846153846153846,
+          "precision": 0.6428571428571429,
+          "recall": 0.5625,
+          "f1": 0.6,
+          "roc_auc": 0.9431818181818182
+        },
+        {
+          "accuracy": 0.9519230769230769,
+          "precision": 0.9230769230769231,
+          "recall": 0.75,
+          "f1": 0.8275862068965517,
+          "roc_auc": 0.9840198863636364
+        },
+        {
+          "accuracy": 0.9326923076923077,
+          "precision": 0.8,
+          "recall": 0.75,
+          "f1": 0.7741935483870968,
+          "roc_auc": 0.9705255681818181
+        },
+        {
+          "accuracy": 0.9134615384615384,
+          "precision": 0.8181818181818182,
+          "recall": 0.5625,
+          "f1": 0.6666666666666666,
+          "roc_auc": 0.9825994318181819
+        },
+        {
+          "accuracy": 0.9514563106796117,
+          "precision": 0.9230769230769231,
+          "recall": 0.75,
+          "f1": 0.8275862068965517,
+          "roc_auc": 0.9870689655172413
+        }
+      ],
+      "mean": {
+        "accuracy": 0.9287808065720687,
+        "precision": 0.8163740426240427,
+        "recall": 0.69375,
+        "f1": 0.7466121545306751,
+        "roc_auc": 0.9727440079676072
+      },
+      "std": {
+        "accuracy": 0.030399682717675475,
+        "precision": 0.10218272042871612,
+        "recall": 0.13323564129432902,
+        "f1": 0.11272884267004507,
+        "roc_auc": 0.01611294418240511
+      }
+    },
+    "tune_only": {
+      "folds": [
+        {
+          "accuracy": 0.9230769230769231,
+          "precision": 0.7,
+          "recall": 0.875,
+          "f1": 0.7777777777777778,
+          "roc_auc": 0.9673295454545454
+        },
+        {
+          "accuracy": 0.9134615384615384,
+          "precision": 0.7692307692307693,
+          "recall": 0.625,
+          "f1": 0.6896551724137931,
+          "roc_auc": 0.9666193181818181
+        },
+        {
+          "accuracy": 0.8653846153846154,
+          "precision": 0.5384615384615384,
+          "recall": 0.875,
+          "f1": 0.6666666666666666,
+          "roc_auc": 0.9495738636363636
+        },
+        {
+          "accuracy": 0.9711538461538461,
+          "precision": 0.8823529411764706,
+          "recall": 0.9375,
+          "f1": 0.9090909090909091,
+          "roc_auc": 0.9872159090909091
+        },
+        {
+          "accuracy": 0.9902912621359223,
+          "precision": 0.9411764705882353,
+          "recall": 1.0,
+          "f1": 0.9696969696969697,
+          "roc_auc": 0.9913793103448276
+        },
+        {
+          "accuracy": 0.9038461538461539,
+          "precision": 0.6666666666666666,
+          "recall": 0.75,
+          "f1": 0.7058823529411765,
+          "roc_auc": 0.9495738636363636
+        },
+        {
+          "accuracy": 0.9423076923076923,
+          "precision": 0.8125,
+          "recall": 0.8125,
+          "f1": 0.8125,
+          "roc_auc": 0.9850852272727272
+        },
+        {
+          "accuracy": 0.9423076923076923,
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "f1": 0.8,
+          "roc_auc": 0.9715909090909092
+        },
+        {
+          "accuracy": 0.9326923076923077,
+          "precision": 0.7142857142857143,
+          "recall": 0.9375,
+          "f1": 0.8108108108108109,
+          "roc_auc": 0.9737215909090909
+        },
+        {
+          "accuracy": 0.9514563106796117,
+          "precision": 0.7894736842105263,
+          "recall": 0.9375,
+          "f1": 0.8571428571428571,
+          "roc_auc": 0.9798850574712643
+        }
+      ],
+      "mean": {
+        "accuracy": 0.9335978342046305,
+        "precision": 0.7671290641762779,
+        "recall": 0.85,
+        "f1": 0.799922351654096,
+        "roc_auc": 0.972197459508882
+      },
+      "std": {
+        "accuracy": 0.035198536749737726,
+        "precision": 0.11733807138859997,
+        "recall": 0.11486707293408518,
+        "f1": 0.0963454287862087,
+        "roc_auc": 0.01452908293332988
+      }
+    },
+    "optimized": {
+      "folds": [
+        {
+          "accuracy": 0.9230769230769231,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "roc_auc": 0.9694602272727273
+        },
+        {
+          "accuracy": 0.9038461538461539,
+          "precision": 0.8,
+          "recall": 0.5,
+          "f1": 0.6153846153846154,
+          "roc_auc": 0.9552556818181818
+        },
+        {
+          "accuracy": 0.875,
+          "precision": 0.5714285714285714,
+          "recall": 0.75,
+          "f1": 0.6486486486486487,
+          "roc_auc": 0.9602272727272727
+        },
+        {
+          "accuracy": 0.9519230769230769,
+          "precision": 0.7894736842105263,
+          "recall": 0.9375,
+          "f1": 0.8571428571428571,
+          "roc_auc": 0.9865056818181818
+        },
+        {
+          "accuracy": 0.9805825242718447,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "roc_auc": 0.9992816091954023
+        },
+        {
+          "accuracy": 0.875,
+          "precision": 0.6,
+          "recall": 0.5625,
+          "f1": 0.5806451612903226,
+          "roc_auc": 0.9392755681818181
+        },
+        {
+          "accuracy": 0.9326923076923077,
+          "precision": 0.7368421052631579,
+          "recall": 0.875,
+          "f1": 0.8,
+          "roc_auc": 0.9822443181818181
+        },
+        {
+          "accuracy": 0.9326923076923077,
+          "precision": 0.7647058823529411,
+          "recall": 0.8125,
+          "f1": 0.7878787878787878,
+          "roc_auc": 0.9708806818181818
+        },
+        {
+          "accuracy": 0.9134615384615384,
+          "precision": 0.64,
+          "recall": 1.0,
+          "f1": 0.7804878048780488,
+          "roc_auc": 0.9808238636363635
+        },
+        {
+          "accuracy": 0.941747572815534,
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578947,
+          "roc_auc": 0.9820402298850576
+        }
+      ],
+      "mean": {
+        "accuracy": 0.9230022404779685,
+        "precision": 0.7268611859416814,
+        "recall": 0.81875,
+        "f1": 0.7603469608969411,
+        "roc_auc": 0.9725995134535006
+      },
+      "std": {
+        "accuracy": 0.0329266905606017,
+        "precision": 0.09740404123434226,
+        "recall": 0.1803016376951567,
+        "f1": 0.11420234802722747,
+        "roc_auc": 0.017423740947509096
+      }
+    }
+  },
+  "nested_tests": {
+    "fs_only": {
+      "accuracy": {
+        "mean_diff": 0.002921956684092597,
+        "wilcoxon_p": 0.515625,
+        "n_better": 4,
+        "n_worse": 3,
+        "n_equal": 3
+      },
+      "precision": {
+        "mean_diff": -0.026063519813519807,
+        "wilcoxon_p": 0.109375,
+        "n_better": 3,
+        "n_worse": 5,
+        "n_equal": 2
+      },
+      "recall": {
+        "mean_diff": 0.05625,
+        "wilcoxon_p": 0.03125,
+        "n_better": 6,
+        "n_worse": 0,
+        "n_equal": 4
+      },
+      "f1": {
+        "mean_diff": 0.02326745325493936,
+        "wilcoxon_p": 0.1484375,
+        "n_better": 6,
+        "n_worse": 2,
+        "n_equal": 2
+      },
+      "roc_auc": {
+        "mean_diff": 0.003557259012539171,
+        "wilcoxon_p": 0.16015625,
+        "n_better": 7,
+        "n_worse": 3,
+        "n_equal": 0
+      }
+    },
+    "tune_only": {
+      "accuracy": {
+        "mean_diff": 0.0077389843166542184,
+        "wilcoxon_p": 0.26171875,
+        "n_better": 8,
+        "n_worse": 2,
+        "n_equal": 0
+      },
+      "precision": {
+        "mean_diff": -0.07530849826128468,
+        "wilcoxon_p": 0.02734375,
+        "n_better": 2,
+        "n_worse": 8,
+        "n_equal": 0
+      },
+      "recall": {
+        "mean_diff": 0.2125,
+        "wilcoxon_p": 0.001953125,
+        "n_better": 10,
+        "n_worse": 0,
+        "n_equal": 0
+      },
+      "f1": {
+        "mean_diff": 0.07657765037836035,
+        "wilcoxon_p": 0.0078125,
+        "n_better": 8,
+        "n_worse": 1,
+        "n_equal": 1
+      },
+      "roc_auc": {
+        "mean_diff": 0.0030107105538139667,
+        "wilcoxon_p": 0.6953125,
+        "n_better": 4,
+        "n_worse": 6,
+        "n_equal": 0
+      }
+    },
+    "optimized": {
+      "accuracy": {
+        "mean_diff": -0.002856609410007471,
+        "wilcoxon_p": 0.640625,
+        "n_better": 4,
+        "n_worse": 3,
+        "n_equal": 3
+      },
+      "precision": {
+        "mean_diff": -0.11557637649588118,
+        "wilcoxon_p": 0.00390625,
+        "n_better": 0,
+        "n_worse": 9,
+        "n_equal": 1
+      },
+      "recall": {
+        "mean_diff": 0.18125,
+        "wilcoxon_p": 0.00390625,
+        "n_better": 9,
+        "n_worse": 0,
+        "n_equal": 1
+      },
+      "f1": {
+        "mean_diff": 0.03700225962120531,
+        "wilcoxon_p": 0.09765625,
+        "n_better": 6,
+        "n_worse": 3,
+        "n_equal": 1
+      },
+      "roc_auc": {
+        "mean_diff": 0.003412764498432552,
+        "wilcoxon_p": 0.130859375,
+        "n_better": 7,
+        "n_worse": 3,
+        "n_equal": 0
+      }
+    }
+  },
+  "mdi_importance": {
+    "G2": 0.4822526570472419,
+    "G1": 0.40031054027097085,
+    "failures": 0.04490107882372623,
+    "absences": 0.042261781374179096,
+    "school": 0.03027394248388189
+  },
+  "mdi_importance_baseline": {
+    "G2": 0.2472311242836269,
+    "G1": 0.23158091946958825,
+    "failures": 0.06171268097180927,
+    "absences": 0.034740826795758364,
+    "school": 0.03274597526860039,
+    "reason": 0.030494438632489566,
+    "goout": 0.02586971194699797,
+    "Mjob": 0.025342483196543347,
+    "famrel": 0.02425161233120736,
+    "Walc": 0.022026196504633028,
+    "age": 0.020517877297864754,
+    "higher": 0.020467746890421794,
+    "Fedu": 0.018388923292564797,
+    "Fjob": 0.017979789036447664,
+    "Medu": 0.017773505989905528,
+    "Dalc": 0.017127105652067605,
+    "health": 0.01682195573618053,
+    "traveltime": 0.01620256751134959,
+    "freetime": 0.014814959461728373,
+    "studytime": 0.013962967223844816,
+    "guardian": 0.0138110218030101,
+    "famsize": 0.008478165148035389,
+    "activities": 0.008454931174514263,
+    "sex": 0.008447014861004708,
+    "romantic": 0.007569580056951506,
+    "famsup": 0.007409926806846116,
+    "nursery": 0.007329226574883791,
+    "address": 0.007291685233362667,
+    "schoolsup": 0.0064387319996663615,
+    "internet": 0.006393822688845191,
+    "Pstatus": 0.004753251715283744,
+    "paid": 0.0035692744439662968
+  },
+  "perm_importance": {
+    "baseline": {
+      "G2": {
+        "mean": 0.4126741690993638,
+        "std": 0.07809323450139223
+      },
+      "G1": {
+        "mean": 0.20111885836209162,
+        "std": 0.06233672924741316
+      },
+      "activities": {
+        "mean": 0.011095305832147951,
+        "std": 0.009059279276296258
+      },
+      "higher": {
+        "mean": 0.003082029397818875,
+        "std": 0.006891627242175748
+      },
+      "health": {
+        "mean": 0.003082029397818875,
+        "std": 0.006891627242175747
+      },
+      "Medu": {
+        "mean": 0.0028038159617107318,
+        "std": 0.019939064402576926
+      },
+      "failures": {
+        "mean": 0.0018386807860492293,
+        "std": 0.01707291975764114
+      },
+      "traveltime": {
+        "mean": 0.0009930983615194326,
+        "std": 0.01380234213574293
+      },
+      "famsize": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Pstatus": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "schoolsup": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "famsup": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "paid": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "nursery": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "internet": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "romantic": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "absences": {
+        "mean": -0.0006506506506506489,
+        "std": 0.0035038609856230417
+      },
+      "famrel": {
+        "mean": -0.001951951951951947,
+        "std": 0.00585585585585584
+      },
+      "address": {
+        "mean": -0.0022259101206469384,
+        "std": 0.015031270171705005
+      },
+      "guardian": {
+        "mean": -0.004554554554554543,
+        "std": 0.008255831232524692
+      },
+      "goout": {
+        "mean": -0.004762958447168952,
+        "std": 0.01466483916196077
+      },
+      "freetime": {
+        "mean": -0.00585585585585584,
+        "std": 0.0089449675727366
+      },
+      "Fedu": {
+        "mean": -0.005958590169116462,
+        "std": 0.012292107990826492
+      },
+      "Walc": {
+        "mean": -0.008589966484703304,
+        "std": 0.02292566172568095
+      },
+      "sex": {
+        "mean": -0.00910384068278803,
+        "std": 0.015097011847990404
+      },
+      "Mjob": {
+        "mean": -0.010857392962656084,
+        "std": 0.026032686191777885
+      },
+      "Dalc": {
+        "mean": -0.014314314314314276,
+        "std": 0.008631856311235253
+      },
+      "school": {
+        "mean": -0.017878202088728378,
+        "std": 0.021641184922983652
+      },
+      "Fjob": {
+        "mean": -0.023491912965597148,
+        "std": 0.021128146054469416
+      },
+      "studytime": {
+        "mean": -0.026448704343441154,
+        "std": 0.01866573327026109
+      },
+      "reason": {
+        "mean": -0.034523592418329224,
+        "std": 0.024529682766553925
+      },
+      "age": {
+        "mean": -0.04926647295068345,
+        "std": 0.01928013891416654
+      }
+    },
+    "optimized": {
+      "G2": {
+        "mean": 0.27530256447127627,
+        "std": 0.10353391755929023
+      },
+      "G1": {
+        "mean": 0.20999303614194495,
+        "std": 0.07442367690649253
+      },
+      "absences": {
+        "mean": 0.020233358945900542,
+        "std": 0.013446851028389621
+      },
+      "sex": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "address": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "famsize": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Pstatus": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "schoolsup": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "famsup": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "paid": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "activities": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "nursery": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "higher": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "internet": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "romantic": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Mjob": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Fjob": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "reason": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "guardian": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "age": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Medu": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Fedu": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "traveltime": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "studytime": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "failures": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "famrel": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "freetime": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "goout": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Dalc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "Walc": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "health": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "school": {
+        "mean": -0.00991716686674673,
+        "std": 0.01172435131243055
+      }
+    }
+  },
+  "runtime_sec": 604.1820957660675
+}

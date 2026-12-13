@@ -1,0 +1,178 @@
+{
+  "por": {
+    "n": 649,
+    "n_attr": 32,
+    "missing": 0,
+    "dups": 0,
+    "at_risk": 100,
+    "at_risk_pct": 15.408320493066254,
+    "g3_mean": 11.906009244992296,
+    "g3_sd": 3.230656242804805,
+    "g3_min": 0,
+    "g3_max": 19,
+    "g3_zero": 15,
+    "by_failures": {
+      "0": {
+        "mean": 0.093,
+        "count": 549
+      },
+      "1": {
+        "mean": 0.457,
+        "count": 70
+      },
+      "2": {
+        "mean": 0.5,
+        "count": 16
+      },
+      "3": {
+        "mean": 0.643,
+        "count": 14
+      }
+    },
+    "by_school": {
+      "GP": {
+        "mean": 0.076,
+        "count": 423
+      },
+      "MS": {
+        "mean": 0.301,
+        "count": 226
+      }
+    },
+    "by_higher": {
+      "no": {
+        "mean": 0.478,
+        "count": 69
+      },
+      "yes": {
+        "mean": 0.116,
+        "count": 580
+      }
+    },
+    "num_means": {
+      "0": {
+        "G1": 12.06,
+        "G2": 12.31,
+        "absences": 3.49,
+        "studytime": 1.99,
+        "failures": 0.13,
+        "age": 16.69
+      },
+      "1": {
+        "G1": 7.78,
+        "G2": 7.53,
+        "absences": 4.61,
+        "studytime": 1.61,
+        "failures": 0.75,
+        "age": 17.06
+      }
+    },
+    "corr_G3": {
+      "age": -0.107,
+      "Medu": 0.24,
+      "Fedu": 0.212,
+      "traveltime": -0.127,
+      "studytime": 0.25,
+      "failures": -0.393,
+      "famrel": 0.063,
+      "freetime": -0.123,
+      "goout": -0.088,
+      "Dalc": -0.205,
+      "Walc": -0.177,
+      "health": -0.099,
+      "absences": -0.091,
+      "G1": 0.826,
+      "G2": 0.919
+    },
+    "corr_G2_G3": 0.9185480035603504,
+    "corr_G1_G2": 0.8649816303085828
+  },
+  "mat": {
+    "n": 395,
+    "n_attr": 32,
+    "missing": 0,
+    "dups": 0,
+    "at_risk": 130,
+    "at_risk_pct": 32.91139240506329,
+    "g3_mean": 10.415189873417722,
+    "g3_sd": 4.5814426109978434,
+    "g3_min": 0,
+    "g3_max": 20,
+    "g3_zero": 38,
+    "by_failures": {
+      "0": {
+        "mean": 0.25,
+        "count": 312
+      },
+      "1": {
+        "mean": 0.52,
+        "count": 50
+      },
+      "2": {
+        "mean": 0.824,
+        "count": 17
+      },
+      "3": {
+        "mean": 0.75,
+        "count": 16
+      }
+    },
+    "by_school": {
+      "GP": {
+        "mean": 0.324,
+        "count": 349
+      },
+      "MS": {
+        "mean": 0.37,
+        "count": 46
+      }
+    },
+    "by_higher": {
+      "no": {
+        "mean": 0.65,
+        "count": 20
+      },
+      "yes": {
+        "mean": 0.312,
+        "count": 375
+      }
+    },
+    "num_means": {
+      "0": {
+        "G1": 12.45,
+        "G2": 12.62,
+        "absences": 5.19,
+        "studytime": 2.08,
+        "failures": 0.16,
+        "age": 16.54
+      },
+      "1": {
+        "G1": 7.76,
+        "G2": 6.82,
+        "absences": 6.76,
+        "studytime": 1.95,
+        "failures": 0.69,
+        "age": 17.02
+      }
+    },
+    "corr_G3": {
+      "age": -0.162,
+      "Medu": 0.217,
+      "Fedu": 0.152,
+      "traveltime": -0.117,
+      "studytime": 0.098,
+      "failures": -0.36,
+      "famrel": 0.051,
+      "freetime": 0.011,
+      "goout": -0.133,
+      "Dalc": -0.055,
+      "Walc": -0.052,
+      "health": -0.061,
+      "absences": 0.034,
+      "G1": 0.801,
+      "G2": 0.905
+    },
+    "corr_G2_G3": 0.904867989269301,
+    "corr_G1_G2": 0.852118066364806
+  }
+}
